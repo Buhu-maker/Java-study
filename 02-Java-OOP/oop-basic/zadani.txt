@@ -1,0 +1,21 @@
+Zadání: Knihovní systém (mini)
+
+Naprogramuj jednoduchý systém pro půjčování knih v knihovně. Použij při tom:
+
+Zapouzdření – správně nastavené modifikátory přístupu, gettery/settery kde má smysl
+Dědičnost – nějaká základní třída a alespoň jedna třída, která z ní dědí
+Polymorfismus – přepsanou metodu, která se chová jinak podle konkrétního typu
+Abstrakci – abstraktní třída nebo rozhraní
+equals(), hashCode(), toString() – přepsané u vhodné třídy
+Enum – pro nějaký stav nebo kategorii
+SOLID – zkus aplikovat aspoň Single Responsibility a Dependency Inversion
+
+Konkrétní návrh entit (můžeš upravit, ale держ se konceptu):
+
+Abstraktní třída (nebo rozhraní) Kniha / Publikace s nějakou společnou vlastností a metodou, kterou potomci přepíší jinak (např. metoda vracející informace o výpůjční lhůtě – kniha vs časopis mají jinou lhůtu).
+Dvě konkrétní třídy, které dědí/implementují – např. TistenaKniha a EBook (nebo Kniha a Casopis) – s odlišným chováním v přepsané metodě.
+Enum StavVypujcky (např. VOLNA, VYPUJCENA, REZERVOVANA).
+Třída Vypujcka, která má odkaz na knihu, čtenáře a StavVypujcky, s metodami pro vypůjčení/vrácení (podobně jako jsme dělali Objednavka).
+Rozhraní UlozisteKnih (abstrakce) a nějaká implementace (např. PametoveUlozisteKnih), kterou do třídy, co s ní pracuje, dodáš přes konstruktor (Dependency Inversion/Injection).
+Na vhodné třídě (např. TistenaKniha nebo Vypujcka) přepiš equals(), hashCode(), toString().
+main metoda, kde vše vyzkoušíš – vytvoříš knihy, vypůjčíš, zkusíš vypůjčit už vypůjčenou knihu, vrátíš, vypíšeš stavy.

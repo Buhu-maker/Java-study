@@ -1,12 +1,25 @@
 package buhu.projects;
 
 
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
 
 
-        Osoba os1 = new Osoba("Petr", 1);
-        System.out.println(os1.getJmenoOsoby() + os1.getVekOsoby());
+        Scanner sc = new Scanner(System.in);
+        System.out.println("zadej autora knihy: ");
+        String knihaAutor = sc.nextLine();
+        System.out.println("zadej počet stran: ");
+        int knihaPocetStran = sc.nextInt();
+        sc.nextLine();
+        System.out.println("zadej isbn knihy");
+        String isbnKnihy = sc.nextLine();
+        
+        Kniha prvniKniha = new TistenaKniha(knihaPocetStran, isbnKnihy, knihaAutor);
+        System.out.println(prvniKniha);
+
 
         }
     }

@@ -1,0 +1,22 @@
+package buhu.projects;
+
+import buhu.projects.knihaAPotomci.Kniha;
+
+public class SpravceKnihovny {
+
+    private UlozisteKnih uloziste;
+
+    public SpravceKnihovny(UlozisteKnih ulozisteKnih){
+        this.uloziste = ulozisteKnih;
+    }
+
+    public void registrujKnihu(Kniha[] kniha){
+        uloziste.pridat(kniha);
+    }
+
+    public void vypisVsechnyKnihy(){
+        for (Kniha k : uloziste.vsechnyKnihy()){
+            System.out.println(k);
+        }
+    }
+}

@@ -8,16 +8,16 @@ public class Vypujcka {
     private String ctenar;
     private StavVypujcky stav;
 
-    public Vypujcka(Kniha kniha, String ctenar, StavVypujcky stav) {
-        this.kniha = kniha;
-        this.ctenar = ctenar;
+    public Vypujcka(Kniha kniha, String ctenar) {
+        setKniha(kniha);
+        setCtenar(ctenar);
         this.stav = StavVypujcky.VOLNA;
     }
 
     public void pujcit(){
         if (stav == StavVypujcky.VOLNA){
             this.stav = StavVypujcky.VYPUJCENA;
-            System.out.println("Kniha " + getKniha() + "je nyní vypůjčena");
+            System.out.println("Kniha " + getKniha() + " je nyní vypůjčena");
         } else {
             System.out.println("knihu nelze půjčit, je ve stavu: " + stav);
         }
@@ -37,6 +37,10 @@ public class Vypujcka {
     }
 
     public void setKniha(Kniha kniha) {
+        if (kniha == null){
+            throw new IllegalArgumentException("název musí být vyplněný");
+        }
+
         this.kniha = kniha;
     }
 
@@ -45,6 +49,9 @@ public class Vypujcka {
     }
 
     public void setCtenar(String ctenar) {
+        if (ctenar == null || ctenar.isEmpty()) {
+            throw new IllegalArgumentException("čtenář musí být vyplněn");
+        }
         this.ctenar = ctenar;
     }
 
@@ -54,5 +61,10 @@ public class Vypujcka {
 
     public void setStav(StavVypujcky stav) {
         this.stav = stav;
+    }
+
+    @Override
+    public String toString() {
+        return "Výpůjčka: " + kniha.getNazev() + ", čtenář: " + ctenar + ", stav: " + stav;
     }
 }

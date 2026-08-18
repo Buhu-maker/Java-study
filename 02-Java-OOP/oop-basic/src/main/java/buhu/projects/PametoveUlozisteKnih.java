@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 
 public class PametoveUlozisteKnih implements UlozisteKnih {
-    private List<Kniha> knihy = new ArrayList<>();
+    protected List<Kniha> knihy = new ArrayList<>();
 
     @Override
     public void pridat(Kniha[] knizky){

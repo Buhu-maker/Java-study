@@ -50,6 +50,6 @@ public class TistenaKniha extends Kniha {
 
     @Override
     public String toString() {
-        return "Tištěná kniha: " + getNazev() + " Autor: " + getAutor() + ", " + getPocetStran() + " stran, ISBN: " + getIsbn() + "\n" + dobaPujceni();
+        return "Tištěná kniha: " + getNazev() + " Autor: " + getAutor() + ", " + getPocetStran() + " stran, ISBN: " + getIsbn() + " " + dobaPujceni();
     }
 }

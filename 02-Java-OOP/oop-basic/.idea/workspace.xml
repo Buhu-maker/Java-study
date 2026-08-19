@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="8355029e-9411-4d0c-8807-d72c3c4d3b2e" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../../01-Core-Java/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../01-Core-Java/.idea/01-Core-Java.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../01-Core-Java/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../01-Core-Java/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../01-Core-Java/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../01-Core-Java/Java-Basics/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../01-Core-Java/Java-Basics/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../01-Core-Java/Java-Basics/.idea/encodings.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../01-Core-Java/Java-Basics/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../01-Core-Java/Java-Basics/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../01-Core-Java/Java-Basics/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../01-Core-Java/Java-Basics/src/main/java/buhu/projects/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../01-Core-Java/Java-Basics/src/main/java/buhu/projects/Metody.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../01-Core-Java/Java-Basics/src/main/java/buhu/projects/Pole.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../01-Core-Java/Project-core-java/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../01-Core-Java/Project-core-java/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../01-Core-Java/Project-core-java/.idea/encodings.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../01-Core-Java/Project-core-java/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../01-Core-Java/Project-core-java/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../01-Core-Java/Project-core-java/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../01-Core-Java/Project-core-java/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../01-Core-Java/Project-core-java/src/main/java/buhu/projects/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../01-Core-Java/Project-core-java/zadani.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/buhu/projects/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/buhu/projects/PametoveUlozisteKnih.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/buhu/projects/SpravceKnihovny.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/buhu/projects/SpravceVypujcek.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/buhu/projects/StavVypujcky.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/buhu/projects/UlozisteKnih.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/buhu/projects/Vypujcka.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/buhu/projects/knihaAPotomci/Casopis.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/buhu/projects/knihaAPotomci/Kniha.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/buhu/projects/knihaAPotomci/TistenaKniha.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/zadani.txt" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Enum" />
+        <option value="Interface" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../.." />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3
+}</component>
+  <component name="ProjectId" id="3HinLmJgazhWmopyUbGxl8KGAMo" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;onboarding.tips.debug.path&quot;: &quot;C:/Users/meage/Documents/GitHub/Java-study/02-Java-OOP/oop-basic/src/main/java/buhu/projects/Main.java&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;
+  }
+}</component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="8355029e-9411-4d0c-8807-d72c3c4d3b2e" name="Changes" comment="" />
+      <created>1786359704131</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1786359704131</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

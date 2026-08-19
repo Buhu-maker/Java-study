@@ -9,7 +9,7 @@ public class Main {
     public static void main(String[] args) {
 
 
-        String ctenar1 = "Filip";
+        Ctenar ctenar1 = new Ctenar("Jan");
         UlozisteKnih knihovna = new PametoveUlozisteKnih();
         Kniha kniha1 = new TistenaKniha(123, "1231231231", "1984", "George orwell");
         Kniha kniha2 = new TistenaKniha(123,"7777777779", "Pat a Mat", "john jestr");
@@ -28,6 +28,9 @@ public class Main {
         SpravceVypujcek spravce = new SpravceVypujcek();
         spravce.pujcitKnihu(v);
         spravce.pridatKnihu(v);
+        System.out.println(v);
+
+        spravce.vratitKnihu(v);
         System.out.println(v);
 
 

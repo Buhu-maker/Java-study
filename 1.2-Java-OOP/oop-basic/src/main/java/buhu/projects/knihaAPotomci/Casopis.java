@@ -35,7 +35,7 @@ public class Casopis extends Kniha {
 
     @Override
     public String toString() {
-         return "Časopis: "  + getNazev() + ", " + ", číslo vydání: " + cisloVydani + ", " + getPocetStran() + " stran, ISBN: " + getIsbn() + "\n" + dobaPujceni();
+         return "Časopis:       "  + getNazev() + ", číslo vydání: " + cisloVydani + ", " + getPocetStran() + " stran, ISBN: " + getIsbn() + " " + dobaPujceni();
     }
     }
 

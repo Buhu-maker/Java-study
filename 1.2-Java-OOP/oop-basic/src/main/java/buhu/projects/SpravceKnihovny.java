@@ -23,5 +23,10 @@ public class SpravceKnihovny {
         }
     }
 
+    public List<Kniha> vypisVsechnyKnihyKPujceni(){
+        List<Kniha> seznam = uloziste.vsechnyKnihy();
+        return seznam;
+    }
+
 
 }

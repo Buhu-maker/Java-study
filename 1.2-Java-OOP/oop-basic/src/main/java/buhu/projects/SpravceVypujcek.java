@@ -9,6 +9,7 @@ public class SpravceVypujcek {
 
     private List<Vypujcka> vypujcky = new ArrayList<>();
 
+
     public void pridatKnihu(Vypujcka vypujcka){
         vypujcky.add(vypujcka);
         }

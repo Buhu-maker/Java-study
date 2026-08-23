@@ -4,7 +4,7 @@ import buhu.projects.knihaAPotomci.Kniha;
 
 import java.util.List;
 import java.util.Scanner;
-import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 public class KnihovnaKonzole {
 
@@ -18,6 +18,7 @@ public class KnihovnaKonzole {
         this.spravceV = spravceV;
     }
 
+    //pomoci cyklu vypise seznam všech knih
     public void vypisSeznam(){
         List<Kniha> knihy = spravce.vypisVsechnyKnihyKPujceni();
         for (int i = 0; i < knihy.size(); i++){
@@ -25,6 +26,8 @@ public class KnihovnaKonzole {
 
         }
         }
+
+        //uživatel si podle cisla vybere knihu ze seznamu
     public Kniha vyberKnihuZeSeznamu(){
             System.out.println("vyber si knihu ze seznamu co chces pujcit");
             int vyber = sc.nextInt() - 1;
@@ -32,16 +35,28 @@ public class KnihovnaKonzole {
             return knihy.get(vyber);
         }
 
-     public Vypujcka realnePujceni(Ctenar c1){
-        Vypujcka v1 = new Vypujcka(vyberKnihuZeSeznamu(), c1);
+     public Vypujcka realnePujceni(Ctenar objektCtenar){
+        Vypujcka v1 = new Vypujcka(vyberKnihuZeSeznamu(), objektCtenar);
                 spravceV.pujcitKnihu(v1);
                 return v1;
     }
-    public List<Vypujcka> seznamPujcenych(Ctenar c1){
-        List<Vypujcka> streamer= spravceV.vsechnyVypujcky();
-        streamer.stream().filter(j -> j.getStav() == StavVypujcky.VYPUJCENA).filter(Predicate.isEqual(c1)).forEach(System.out::println);
-        return streamer;
+    public List<Vypujcka> seznamPujcenych(Ctenar objektCtenar){
+        List<Vypujcka> streamer = spravceV.vsechnyVypujcky();
+        return streamer.stream()
+                .filter(j -> j.getStav() == StavVypujcky.VYPUJCENA)
+                .filter(k -> k.getCtenar().equals(objektCtenar))
+                .collect(Collectors.toList());
     }
+    public void spoustecMenu(){
+    int pocet = 0;
+    do{
+        System.out.println("11");
+        pocet++;
+    } while (pocet < 1);
+}
+
+
+
 
             }
 

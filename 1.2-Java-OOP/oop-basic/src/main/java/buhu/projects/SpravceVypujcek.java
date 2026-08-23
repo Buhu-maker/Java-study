@@ -15,8 +15,9 @@ public class SpravceVypujcek {
         }
 
         public void pujcitKnihu(Vypujcka vypujcka){
-            vypujcka.pujcit();
-        }
+        vypujcka.pujcit();
+        vypujcky.add(vypujcka);
+    }
         public void vratitKnihu(Vypujcka vypujcka){ vypujcka.vratit();}
 
         public List<Vypujcka> vsechnyVypujcky(){return List.copyOf(vypujcky);}

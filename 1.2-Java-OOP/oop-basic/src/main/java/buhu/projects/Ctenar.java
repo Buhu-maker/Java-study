@@ -1,5 +1,7 @@
 package buhu.projects;
 
+import java.util.Objects;
+
 public class Ctenar {
 
     private String jmeno;
@@ -23,6 +25,17 @@ public class Ctenar {
 
     public int getPocetPujcenychKnih() {
         return pocetPujcenychKnih;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Ctenar ctenar)) return false;
+        return Objects.equals(jmeno, ctenar.jmeno);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(jmeno, pocetPujcenychKnih);
     }
 
     public void setPocetPujcenychKnih(int pocetPujcenychKnih) {

@@ -47,6 +47,13 @@ public class Vypujcka {
         this.kniha = kniha;
     }
 
+    public Ctenar getCtenar() {
+        return ctenar;
+    }
+
+    public void setCtenar(Ctenar ctenar) {
+        this.ctenar = ctenar;
+    }
 
     public StavVypujcky getStav() {
         return stav;

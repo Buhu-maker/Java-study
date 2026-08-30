@@ -19,19 +19,22 @@ public class KnihovnaKonzole {
     }
 
     //pomoci cyklu vypise seznam všech knih
-    public void vypisSeznam(){
+    public List<Kniha> vypisSeznam(){
         List<Kniha> knihy = spravce.vypisVsechnyKnihyKPujceni();
-        for (int i = 0; i < knihy.size(); i++){
-            System.out.println((i + 1) + ") " + knihy.get(i));
+        List<Vypujcka> v1 = spravceV.vsechnyVypujcky();
+        return knihy.stream()
+                .filter(kn -> v1.stream()
+                        .filter(p -> p.getKniha().equals(kn))
+                        .noneMatch(v -> v.getStav() == StavVypujcky.VYPUJCENA))
+                .collect(Collectors.toList());
 
-        }
         }
 
         //uživatel si podle cisla vybere knihu ze seznamu
     public Kniha vyberKnihuZeSeznamu(){
             System.out.println("vyber si knihu ze seznamu co chces pujcit");
+            List<Kniha> knihy = vypisSeznam();
             int vyber = sc.nextInt() - 1;
-            List<Kniha> knihy = spravce.vypisVsechnyKnihyKPujceni();
             return knihy.get(vyber);
         }
 
@@ -46,14 +49,43 @@ public class KnihovnaKonzole {
                 .filter(j -> j.getStav() == StavVypujcky.VYPUJCENA)
                 .filter(k -> k.getCtenar().equals(objektCtenar))
                 .collect(Collectors.toList());
+
     }
-    public void spoustecMenu(){
-    int pocet = 0;
-    do{
-        System.out.println("11");
-        pocet++;
-    } while (pocet < 1);
-}
+    public void spoustecMenu(Ctenar objektCtenar) {
+
+        System.out.println("""
+                === Knihovní menu ===
+                1) Zobrazit seznam všech knih
+                2) Půjčit si knihu
+                3) Zobrazit moje půjčené knihy
+                4) Konec
+                Vyber možnost:""");
+        int pocet;
+        do {
+            pocet = sc.nextInt();
+            switch(pocet){
+             case 1 -> {
+                 List<Kniha> seznamVolnych = vypisSeznam();
+                 for (int i = 0; i < seznamVolnych.toArray().length; i++){
+                     System.out.println((i + 1) + ") " + seznamVolnych.get(i));
+
+                 }
+             }
+
+             case 2 -> realnePujceni(objektCtenar);
+             case 3 -> {
+                 List<Vypujcka> knihy = seznamPujcenych(objektCtenar);
+                 for (Vypujcka VKniha : knihy) {
+                     System.out.println(VKniha);
+
+                 }
+                }
+             case 4 -> System.out.println("konec");
+
+
+            }
+        } while (pocet != 4);
+    }
 
 
 

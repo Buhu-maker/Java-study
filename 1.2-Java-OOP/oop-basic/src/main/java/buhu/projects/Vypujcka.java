@@ -27,7 +27,7 @@ public class Vypujcka {
 
     public void vratit(){
         if (stav == StavVypujcky.VYPUJCENA){
-            this.stav = StavVypujcky.VRACENA;
+            this.stav = StavVypujcky.VOLNA;
             ctenar.setPocetPujcenychKnih(ctenar.getPocetPujcenychKnih() - 1);
             System.out.println("Kniha " + getKniha() + " je vrácena");
         } else {

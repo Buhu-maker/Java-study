@@ -24,9 +24,9 @@ public class Main {
 
 
         KnihovnaKonzole menu = new KnihovnaKonzole(knihovnik, vypujckar );
-        menu.vypisSeznam();
-        menu.realnePujceni(ctenar1);
-        System.out.println(menu.seznamPujcenych(ctenar1));
+        menu.spoustecMenu(ctenar1);
+
+
 
 
 

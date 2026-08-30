@@ -4,6 +4,9 @@ package buhu.projects.knihaAPotomci;
 
 /// ///////////////////////////////////////////////////////////////////////////////////
 // NASTAVENÍ POTOMKA TŘÍDY KNIHA, KTERÝ DEFINUJE ČASOPIS A DEFINUJE PRÁZDNOU METODU DOBApUJCENI//
+
+import java.util.Objects;
+
 /// ///////////////////////////////////////////////////////////////////////////////////
 
 
@@ -26,6 +29,17 @@ public class Casopis extends Kniha {
             throw new IllegalArgumentException("časopis musí obsahovat číslo vydání");
         }
         this.cisloVydani = cisloVydani;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Casopis casopis)) return false;
+        return cisloVydani == casopis.cisloVydani;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(cisloVydani);
     }
 
     @Override

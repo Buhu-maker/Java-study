@@ -28,5 +28,11 @@ public class SpravceKnihovny {
         return seznam;
     }
 
+    public void odeberKnihu(String isbn){
+        uloziste.odebratPodleIsbn(isbn);
+    }
+
+
+
 
 }

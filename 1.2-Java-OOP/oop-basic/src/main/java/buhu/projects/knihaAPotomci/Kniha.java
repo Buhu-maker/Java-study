@@ -6,7 +6,7 @@ package buhu.projects.knihaAPotomci;
 /// ///////////////////////////////////////////////////////////////////////////////////
 
 
-public abstract class Kniha {
+public abstract class Kniha implements Comparable<Kniha> {
 
     private String nazev;
     private int pocetStran;
@@ -53,6 +53,11 @@ public abstract class Kniha {
             throw new IllegalArgumentException("ISBN musí být " + delkaIsbn + " znaků dlouhé");
         }
         this.isbn = isbn;
+    }
+
+    @Override
+    public int compareTo(Kniha kniha){
+        return this.nazev.compareTo(kniha.getNazev());
     }
 }
 

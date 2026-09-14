@@ -14,4 +14,6 @@ public interface UlozisteKnih {
 
     // METODA, KTERÁ MÁ NÁVRATOVÝ TYP PŘI ZAVOLÁNÍ V PODOBĚ LISTU
     List<Kniha> vsechnyKnihy();
+
+    void odebratPodleIsbn(String isbn);
 }

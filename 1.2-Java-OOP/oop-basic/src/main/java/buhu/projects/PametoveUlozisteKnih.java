@@ -18,5 +18,8 @@ public class PametoveUlozisteKnih implements UlozisteKnih {
         return List.copyOf(knihy);
     }
 
-
+    @Override
+    public void odebratPodleIsbn(String isbn) {
+        knihy.removeIf(kniha -> kniha.getIsbn().equals(isbn));
+    }
 }

@@ -58,12 +58,14 @@ public class KnihovnaKonzole {
                 1) Zobrazit seznam všech knih
                 2) Půjčit si knihu
                 3) Zobrazit moje půjčené knihy
-                4) Konec
+                4) Odeber knihu podle isbn
+                5) konec
                 Vyber možnost:""");
-        int pocet;
+        int volba;
         do {
-            pocet = sc.nextInt();
-            switch(pocet){
+            volba = sc.nextInt();
+            sc.nextLine();
+            switch(volba){
              case 1 -> {
                  List<Kniha> seznamVolnych = vypisSeznam();
                  for (int i = 0; i < seznamVolnych.toArray().length; i++){
@@ -80,17 +82,19 @@ public class KnihovnaKonzole {
 
                  }
                 }
-             case 4 -> System.out.println("konec");
+             case 4 -> {
+                 String odmazVstup = sc.nextLine();
+                 spravce.odeberKnihu(odmazVstup);
+                 System.out.println("kniha smazána");
+                }
+             case 5 -> System.out.println("konec");
+
 
 
             }
-        } while (pocet != 4);
+        } while (volba != 5);
     }
-
-
-
-
-            }
+}
 
 
 

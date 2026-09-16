@@ -3,6 +3,7 @@ package buhu.projects;
 import buhu.projects.knihaAPotomci.Kniha;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.Scanner;
 import java.util.stream.Collectors;
 
@@ -43,6 +44,18 @@ public class KnihovnaKonzole {
         Vypujcka v1 = new Vypujcka(vyberKnihuZeSeznamu(), objektCtenar);
                 spravceV.pujcitKnihu(v1);
                 return v1;
+    }
+
+    public void realneVraceni(Kniha kniha, Ctenar objektCtenar){
+        List<Vypujcka> pujcene = seznamPujcenych(objektCtenar);
+        Optional<Vypujcka> odfiltrovanPujcene = pujcene.stream().filter(v -> v.getKniha().equals(kniha)).findFirst();
+        if (odfiltrovanPujcene.isEmpty()){
+            System.out.println("není v seznamu a nemuzu jí vrátit");
+
+        } else {
+            Vypujcka v = odfiltrovanPujcene.get();
+            v.vratit();
+        }
     }
     public List<Vypujcka> seznamPujcenych(Ctenar objektCtenar){
         List<Vypujcka> streamer = spravceV.vsechnyVypujcky();

@@ -29,8 +29,9 @@ public class Ctenar {
 
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof Ctenar ctenar)) return false;
-        return Objects.equals(jmeno, ctenar.jmeno);
+        if (o == null || getClass() != o.getClass()) return false;
+        Ctenar ctenar = (Ctenar) o;
+        return pocetPujcenychKnih == ctenar.pocetPujcenychKnih && Objects.equals(jmeno, ctenar.jmeno);
     }
 
     @Override

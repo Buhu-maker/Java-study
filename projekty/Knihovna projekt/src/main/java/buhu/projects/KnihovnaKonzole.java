@@ -23,6 +23,7 @@ public class KnihovnaKonzole {
         List<Kniha> knihy = spravce.vypisVsechnyKnihyKPujceni();
         List<Vypujcka> v1 = spravceV.vsechnyVypujcky();
         return knihy.stream()
+                .sorted()
                 .filter(kn -> v1.stream()
                         .filter(p -> p.getKniha().equals(kn))
                         .noneMatch(v -> v.getStav() == StavVypujcky.VYPUJCENA))

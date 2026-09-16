@@ -22,21 +22,11 @@ public class Main {
         knihovnik.registrujKnihu(new Kniha[]{kniha1, kniha2, casopis1});
         knihovnik.registrujKnihu(new Kniha[]{new Casopis(123, "1231231131", "Opasek", 123)});
         //knihovnik.vypisVsechnyKnihy();
-        knihovnik.vypisVsechnyKnihy();
+        //knihovnik.vypisVsechnyKnihy();
+        
 
-        System.out.println();
-        /// /
-        List<Kniha> razeni = new ArrayList<>(knihovnik.vypisVsechnyKnihyKPujceni());
-        Collections.sort(razeni);
-        for (Kniha k : razeni) {
-            System.out.println(k);}
-        /// /
-
-
-
-
-      // KnihovnaKonzole menu = new KnihovnaKonzole(knihovnik, vypujckar );
-       //menu.spoustecMenu(ctenar1);
+         KnihovnaKonzole menu = new KnihovnaKonzole(knihovnik, vypujckar );
+         menu.spoustecMenu(ctenar1);
 
 
 

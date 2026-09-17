@@ -20,7 +20,7 @@ public class KnihovnaKonzole {
     }
 
     //pomoci cyklu vypise seznam všech knih
-    public List<Kniha> vypisSeznam(){
+    public List<Kniha> vytvorSeznam(){
         List<Kniha> knihy = spravce.vypisVsechnyKnihyKPujceni();
         List<Vypujcka> v1 = spravceV.vsechnyVypujcky();
         return knihy.stream()
@@ -32,10 +32,20 @@ public class KnihovnaKonzole {
 
         }
 
+    public void vypisSeznam() {
+        List<Kniha> seznamVolnych = vytvorSeznam();
+        for (int i = 0; i < seznamVolnych.toArray().length; i++) {
+            System.out.println((i + 1) + ") " + seznamVolnych.get(i));
+        }
+    }
+
+
+
         //uživatel si podle cisla vybere knihu ze seznamu
     public Kniha vyberKnihuZeSeznamu(){
             System.out.println("vyber si knihu ze seznamu co chces pujcit");
-            List<Kniha> knihy = vypisSeznam();
+        vypisSeznam();
+            List<Kniha> knihy = vytvorSeznam();
             int vyber = sc.nextInt() - 1;
             return knihy.get(vyber);
         }
@@ -65,48 +75,58 @@ public class KnihovnaKonzole {
                 .collect(Collectors.toList());
 
     }
+
+    public List<Vypujcka> vypisPujcene(Ctenar objektCtenar) {
+        List<Vypujcka> knihy = seznamPujcenych(objektCtenar);
+        for (int i = 0; i < knihy.size(); i++) {
+            System.out.println((i + 1) + ") " + knihy.get(i) + "\nPočet knih čtenáře: " + objektCtenar.getPocetPujcenychKnih());
+        }
+
+        return knihy;
+    }
+
     public void spoustecMenu(Ctenar objektCtenar) {
 
-        System.out.println("""
+        int volba;
+        do {
+            System.out.println("""
                 === Knihovní menu ===
                 1) Zobrazit seznam všech knih
                 2) Půjčit si knihu
                 3) Zobrazit moje půjčené knihy
-                4) Odeber knihu podle isbn
-                5) konec
+                4) Vrat knihu
+                5) Odeber knihu podle isbn
+                6) konec
                 Vyber možnost:""");
-        int volba;
-        do {
             volba = sc.nextInt();
             sc.nextLine();
             switch(volba){
-             case 1 -> {
-                 List<Kniha> seznamVolnych = vypisSeznam();
-                 for (int i = 0; i < seznamVolnych.toArray().length; i++){
-                     System.out.println((i + 1) + ") " + seznamVolnych.get(i));
 
-                 }
+             case 1 -> vypisSeznam();
+
+             case 2 -> {
+
+                 realnePujceni(objektCtenar);
              }
-
-             case 2 -> realnePujceni(objektCtenar);
-             case 3 -> {
-                 List<Vypujcka> knihy = seznamPujcenych(objektCtenar);
-                 for (Vypujcka VKniha : knihy) {
-                     System.out.println(VKniha);
-
-                 }
-                }
+             case 3 -> vypisPujcene(objektCtenar);
              case 4 -> {
+                 System.out.println("Vyber knihu oc chceš vrátit: ");
+                 List<Vypujcka> vraceni = vypisPujcene(objektCtenar);
+                 int vyberVracene = sc.nextInt() - 1;
+                 sc.nextLine();
+                 Vypujcka vratka = vraceni.get(vyberVracene);
+                 realneVraceni(vratka.getKniha(), objektCtenar);
+                 System.out.println("Čtenář " + objektCtenar.getJmeno() + " má půjčeno tolik knih: " + objektCtenar.getPocetPujcenychKnih());
+             }
+             case 5 -> {
                  String odmazVstup = sc.nextLine();
                  spravce.odeberKnihu(odmazVstup);
                  System.out.println("kniha smazána");
                 }
-             case 5 -> System.out.println("konec");
-
-
+             case 6 -> System.out.println("konec");
 
             }
-        } while (volba != 5);
+        } while (volba != 6);
     }
 }
 

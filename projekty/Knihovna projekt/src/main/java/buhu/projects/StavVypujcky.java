@@ -5,6 +5,5 @@ package buhu.projects;
 
 public enum StavVypujcky {
     VOLNA,
-    VYPUJCENA,
-    VRACENA
+    VYPUJCENA
 }

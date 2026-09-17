@@ -18,7 +18,7 @@ public class Vypujcka {
         if (stav == StavVypujcky.VOLNA){
             this.stav = StavVypujcky.VYPUJCENA;
             ctenar.setPocetPujcenychKnih(ctenar.getPocetPujcenychKnih() + 1);
-            System.out.println("Kniha " + kniha.getNazev() + " je nyní vypůjčena\nČtenář " + ctenar.getJmeno() + " má půjčeno tolik knih: " + ctenar.getPocetPujcenychKnih());
+            System.out.println("Kniha " + kniha.getNazev() + " je nyní vypůjčena");
 
         } else {
             System.out.println("knihu nelze půjčit, je ve stavu: " + stav);
@@ -29,7 +29,7 @@ public class Vypujcka {
         if (stav == StavVypujcky.VYPUJCENA){
             this.stav = StavVypujcky.VOLNA;
             ctenar.setPocetPujcenychKnih(ctenar.getPocetPujcenychKnih() - 1);
-            System.out.println("Kniha " + getKniha() + " je vrácena");
+            System.out.println("Kniha " +  kniha.getNazev()+ " je vrácena");
         } else {
             System.out.println("kniha není vypůjčena a nelze jí vrátit");
         }
@@ -65,6 +65,6 @@ public class Vypujcka {
 
     @Override
     public String toString() {
-        return "Výpůjčka: " + kniha.getNazev() + ", čtenář: " + ctenar.getJmeno() + ", stav: " + stav + ", počet knih čtenáře: " + ctenar.getPocetPujcenychKnih();
+        return kniha.getNazev() + ", čtenář: " + ctenar.getJmeno() + ", stav: " + stav;
     }
 }

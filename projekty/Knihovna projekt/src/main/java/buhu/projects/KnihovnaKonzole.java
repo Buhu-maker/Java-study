@@ -2,6 +2,7 @@ package buhu.projects;
 
 import buhu.projects.knihaAPotomci.Kniha;
 
+import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
@@ -43,12 +44,20 @@ public class KnihovnaKonzole {
 
         //uživatel si podle cisla vybere knihu ze seznamu
     public Kniha vyberKnihuZeSeznamu(){
+
+        while(true){
+        try {
             System.out.println("vyber si knihu ze seznamu co chces pujcit");
-        vypisSeznam();
+            vypisSeznam();
             List<Kniha> knihy = vytvorSeznam();
             int vyber = sc.nextInt() - 1;
             return knihy.get(vyber);
+        } catch (InputMismatchException | IndexOutOfBoundsException e) {
+            System.out.println("neplatná volba, zkus to znovu");
+            sc.nextLine();
+
         }
+        }}
 
      public Vypujcka realnePujceni(Ctenar objektCtenar){
         Vypujcka v1 = new Vypujcka(vyberKnihuZeSeznamu(), objektCtenar);

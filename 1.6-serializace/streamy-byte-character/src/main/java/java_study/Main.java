@@ -7,15 +7,32 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws JsonProcessingException, IOException {
         String textak = "src/main/java/java_study/testk.txt";
         String druhy =  "src/main/java/java_study/druhy.txt";
-        System.out.println(spocitejZnaky(textak));
+        /*System.out.println(spocitejZnaky(textak));
         System.out.println(spocitejRadky(textak));
-        kopirovaniSouboruPoBytech(textak, druhy);
+        kopirovaniSouboruPoBytech(textak, druhy);*/
 
+        //objekt v pameti
+        ObjectMapper mapper = new ObjectMapper();
+        Osoba os = new Osoba("Petr", 300);
+        //objekt na JSON
+        String jsonPrevodnik = mapper.writeValueAsString(os);
+        System.out.println(jsonPrevodnik);
+        //zapis json souboru do txt souboru
+        zapisDoSouboru(textak, jsonPrevodnik);
+        //čtení json ze souboru
+        String nactenyJson = nactiZeSouboru(textak);
+        System.out.println(nactenyJson);
+        //převod JSON na objekt
+        Osoba jsonNaObjekt = mapper.readValue(nactenyJson, Osoba.class);
+        System.out.println(jsonNaObjekt);
     }
 
     //vrací počet znaků
@@ -65,5 +82,19 @@ public class Main {
         } catch (IOException e) {
             System.out.println("chybička");
         }
+    }
+
+    //čtení ze souboru
+    public static void zapisDoSouboru(String jmeno, String obsah) throws IOException {
+        Path cesta = Path.of(jmeno);
+        Files.writeString(cesta, obsah);
+        System.out.println("zapsáno do souboru");
+    }
+
+    //vrácení stringu z json input souboru
+    public static String nactiZeSouboru(String jmeno) throws IOException {
+        Path cesta = Path.of(jmeno);
+        return Files.readString(cesta);
+
     }
 }

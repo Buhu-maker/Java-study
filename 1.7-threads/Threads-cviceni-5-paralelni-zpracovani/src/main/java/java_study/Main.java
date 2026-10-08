@@ -10,13 +10,17 @@ import java.util.concurrent.Future;
 public class Main {
     public static void main(String[] args) {
 
+
         List<Integer> cisla = List.of(4, 8, 2, 6, 3);
 
+        //tvorba 3 vláken
         ExecutorService executor = Executors.newFixedThreadPool(3);
+
 
         List<Future<Integer>> vyslednyList = new ArrayList<>();
         long time1 = System.currentTimeMillis();
-            for (int i = 0; i < cisla.size(); i++) {
+           // cyklem se projedou čísla indexu a pr okaždý se provede "návratka! na executorovi
+        for (int i = 0; i < cisla.size(); i++) {
                 int index = i;
                 Future<Integer> navratka = executor.submit(() -> {
                         Thread.sleep(500);
@@ -24,17 +28,21 @@ public class Main {
                         Integer mocnina = vystup * vystup;
                         return mocnina;
             });
+                //přidání prvku do výsledného listu
                 vyslednyList.add(navratka);
         }
-try {
-    for (Future<Integer> vysledek : vyslednyList) {
-        Integer vypisovyVysledek = vysledek.get();
-        System.out.println(vypisovyVysledek);
-    }
-} catch (InterruptedException | ExecutionException e) {
-    throw new RuntimeException(e);
-}
-    executor.shutdown();
+
+        //cyklus pro získání prvků z listu
+        try {
+            for (Future<Integer> vysledek : vyslednyList) {
+            Integer vypisovyVysledek = vysledek.get();
+            System.out.println(vypisovyVysledek);
+             }
+        } catch (InterruptedException | ExecutionException e) {
+                throw new RuntimeException(e);
+            }
+        //ukončení práce executora a vypsání časového rozdílu -> jak dlouho program běžel
+        executor.shutdown();
         long time2 = System.currentTimeMillis();
         System.out.println(time2 - time1 + " ms");
     }

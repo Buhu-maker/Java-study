@@ -1,0 +1,7 @@
+📘 ZÁZNAM POKROKU – Spring Boot
+Hotovo: M1.1, M1.2
+Aktuálně: M1.3 – IoC kontejner a beany: @Component, @Service, @Repository
+Silné stránky: experimentuje a ověřuje si věci sám, umí číst stacktrace a log, rozumí scanningu a rozdílu vůči importu
+K procvičení: rozdíl mvnw vs. Maven (wrapper stahuje Maven, ne závislosti), co dělá .gitignore (nesleduje soubory, neřeší "veřejné"), konzistence JDK (pom.xml + Project SDK + Maven runner v IntelliJ)
+Projekt: TaskManager API – zatím nezačato; zkušební projekt spring-test (balíček com.example.spring_test) běží, bean Pozdrav ověřen přes getBean
+Poznámka: Spring Boot 4.1.1, Java 21, Maven, starter spring-boot-starter-webmvc

@@ -20,6 +20,12 @@ public class SpringTestApplication {
 		UkolRepository ur = ctx.getBean(UkolRepository.class);
 		System.out.println(ur.najdiVse());
 
+		NahodaService random = ctx.getBean(NahodaService.class);
+
+		for (int i = 0; i < 20; i++){
+			System.out.println(random.vratRandomCislo());
+		}
+
 	}
 
 }

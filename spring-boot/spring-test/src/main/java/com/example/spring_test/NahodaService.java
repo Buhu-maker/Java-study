@@ -1,6 +1,7 @@
 package com.example.spring_test;
 
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.Random;
@@ -9,12 +10,14 @@ import java.util.Random;
 public class NahodaService {
 
     private final Random randomCislo;
+    private final int omezeniZKonfiguraku;
 
-    public NahodaService(Random randomCislo) {
+    public NahodaService(@Value("${app.nahoda.max}") int omezeniZKonfiguraku , Random randomCislo) {
         this.randomCislo = randomCislo;
+        this.omezeniZKonfiguraku = omezeniZKonfiguraku;
     }
 
     int vratRandomCislo(){
-        return randomCislo.nextInt(100);
+        return randomCislo.nextInt(omezeniZKonfiguraku);
     }
 }

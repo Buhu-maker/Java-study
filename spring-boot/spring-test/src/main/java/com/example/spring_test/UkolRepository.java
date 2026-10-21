@@ -5,10 +5,8 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public class UkolRepository {
+public interface UkolRepository {
 
-    public List<String> najdiVse(){
-        return List.of("Koupit mléko", "Napsat cvičení");
-    }
+    List<String> najdiVse();
 
 }

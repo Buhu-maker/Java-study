@@ -1,7 +1,8 @@
 📘 ZÁZNAM POKROKU – Spring Boot
-Hotovo: M1.1, M1.2, M1.3 (včetně bonusu scanBasePackages)
-Aktuálně: M1.4 – Dependency Injection: constructor injection, @Bean, @Configuration
-Silné stránky: experimentuje a ověřuje si věci sám výpisy, umí číst stacktrace a log, rozumí scanningu (výchozí rozsah i scanBasePackages), singletonu a rozdílu springový bean vs. vlastní new
-K procvičení: static vs. instance přístup (UkolService.repo vs. ukoly.repo), size() u kolekcí vs. length u polí, getBean je jen pomůcka (v praxi DI), scanBasePackages se píše bez tečky na konci a přepisuje výchozí chování; z dřívějška mvnw vs. Maven, .gitignore, konzistence JDK
-Projekt: TaskManager API – zatím nezačato; zkušební projekt spring-test obsahuje beany Pozdrav, UkolService, UkolRepository (zatím s new uvnitř service, to opravíme v M1.4) a Cizinec v balíčku mimo hlavní
+Hotovo: M1.1, M1.2, M1.3 (včetně bonusu scanBasePackages), M1.4 (včetně rozšíření: injection přes rozhraní, @Primary/@Qualifier, field injection vs. constructor injection, @Autowired)
+Aktuálně: M1.5 – Konfigurace: application.yml, @Value, @ConfigurationProperties, profily
+Silné stránky: experimentuje a ověřuje si věci sám výpisy, umí číst stacktrace a log (správně diagnostikoval chybu "found 2 beans" a opravil ji přes @Primary), vyřešil chybějící bean sám (Random přes @Bean v @Configuration), rozumí singletonu a constructor injection
+K procvičení: pojem bean (objekt, který vytvořil a drží Spring, bez ohledu na to, kdo napsal třídu; není to proměnná ani "objekt zvenku"); proměnná je jen cedulka ukazující na objekt, hash je adresa objektu; getBean jen vyzvedává existující bean a nevytváří ho; getBean hledá podle typu nebo jména beanu, ne podle @Qualifier; z dřívějška: static vs. instance přístup, size() u kolekcí vs. length u polí, scanBasePackages se píše bez tečky na konci a přepisuje výchozí chování, mvnw vs. Maven, .gitignore, konzistence JDK
+Nepovinné nedodělané: cvičení B (field injection a NullPointerException při new)
+Projekt: TaskManager API – zatím nezačato (start v modulu 2); zkušební projekt spring-test obsahuje beany Pozdrav, UkolService (constructor injection), UkolRepository (rozhraní) s implementacemi PametoveUkolRepository (@Primary) a JineRepository, NahodaService, AppConfig (@Bean Random) a Cizinec v balíčku mimo hlavní
 Poznámka: Spring Boot 4.1.1, Java 21, Maven, starter spring-boot-starter-webmvc

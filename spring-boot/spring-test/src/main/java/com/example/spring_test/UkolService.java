@@ -7,7 +7,16 @@ import org.springframework.stereotype.Service;
 public class UkolService {
 
 
-    public UkolRepository repo = new UkolRepository();
+    private final UkolRepository repo;
+
+    public UkolService(UkolRepository repo) {
+        this.repo = repo;
+    }
+
+    public UkolRepository getRepo() {
+        return repo;
+    }
+
     int pocetUkolu(){
         return repo.najdiVse().size();
     }

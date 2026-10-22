@@ -10,14 +10,14 @@ import java.util.Random;
 public class NahodaService {
 
     private final Random randomCislo;
-    private final int omezeniZKonfiguraku;
+    private final int max;
 
-    public NahodaService(@Value("${app.nahoda.max}") int omezeniZKonfiguraku , Random randomCislo) {
+    public NahodaService(AppProperties props , Random randomCislo) {
         this.randomCislo = randomCislo;
-        this.omezeniZKonfiguraku = omezeniZKonfiguraku;
+        this.max = props.nahoda().max();
     }
 
     int vratRandomCislo(){
-        return randomCislo.nextInt(omezeniZKonfiguraku);
+        return randomCislo.nextInt(max);
     }
 }

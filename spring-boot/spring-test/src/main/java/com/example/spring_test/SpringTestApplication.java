@@ -25,6 +25,7 @@ public class SpringTestApplication {
 		for (int i = 0; i < 20; i++){
 			System.out.println(random.vratRandomCislo());
 		}
+		System.out.println(ctx.getBean(AppProperties.class).uvitani());
 
 	}
 

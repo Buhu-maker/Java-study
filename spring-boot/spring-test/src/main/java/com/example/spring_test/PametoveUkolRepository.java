@@ -1,13 +1,12 @@
 package com.example.spring_test;
 
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.context.annotation.Primary;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
 @Repository
-@Primary
+@Profile("prod")
 public class PametoveUkolRepository implements UkolRepository{
 
     @Override

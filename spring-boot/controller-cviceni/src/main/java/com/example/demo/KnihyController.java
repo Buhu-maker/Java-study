@@ -38,7 +38,7 @@ public class KnihyController {
     }
 
     @GetMapping("/nejstarsi")
-    public Kniha nejstarši(){
+    public Kniha nejstarsi(){
         return knihyService.nejstarsiKniha();
     }
 

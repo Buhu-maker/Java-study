@@ -15,10 +15,6 @@ public class KnihyService {
         this.knihyRozhraniRepository = knihyRozhraniRepository;
     }
 
-    public KnihyRozhraniRepository getKnihyRpository() {
-        return knihyRozhraniRepository;
-    }
-
     public List<Kniha> vypisKnihy(){
         return knihyRozhraniRepository.vratKnihy();
     }

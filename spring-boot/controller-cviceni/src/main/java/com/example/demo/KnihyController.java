@@ -1,8 +1,6 @@
 package com.example.demo;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -25,11 +23,6 @@ public class KnihyController {
         this.knihyService = knihyService;
     }
 
-    @GetMapping("/knihy")
-    public List<Kniha> vratKnihy(){
-        return knihyService.vypisKnihy();
-    }
-
     public record Pocet(int pocet){}
     @GetMapping("/pocet")
     public Pocet pocetKnihy(){
@@ -49,6 +42,26 @@ public class KnihyController {
         int pocet = knihyService.pocetKnih();
         List<Kniha> listKnih = knihyService.vypisKnihy();
         return new Prehled(nazev, pocet, listKnih);
+    }
+
+
+    //vrací knihy podle indexu v listu s knihami
+    @GetMapping("/knihy/{index}")
+    public Kniha vratKnihuPodleIndexu(@PathVariable int index){
+        return knihyService.knihaPodleIndexu(index);
+    }
+
+
+    //vrací knihy podle autora v parametru
+    @GetMapping("/knihy")
+    public List<Kniha> filtrKnihPodleAutora(@RequestParam(required = false) String autor){
+        return knihyService.seznamKnihPodleAutora(autor);
+    }
+
+
+    @PostMapping("/knihy")
+    public Kniha pridejKnihu(@RequestBody NovaKniha novaKniha){
+        return knihyService.pridejKnihu(novaKniha);
     }
 
 

@@ -4,8 +4,9 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-@Repository
+
 public interface KnihyRozhraniRepository {
 
-    public List<Kniha> vratKnihy();
+     List<Kniha> vratKnihy();
+     void pridejKnihu(Kniha kniha);
 }

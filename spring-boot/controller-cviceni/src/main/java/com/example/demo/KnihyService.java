@@ -26,17 +26,25 @@ public class KnihyService {
 
     public Kniha nejstarsiKniha() {
         List<Kniha> seznamKnih = this.vypisKnihy();
-        Kniha nejstarsi = seznamKnih.get(0);
-        for (Kniha k : seznamKnih) {
-            if (k.getRok() < nejstarsi.getRok()) {
-                nejstarsi = k;
+        if (seznamKnih.isEmpty()) {
+            return null;
+        } else {
+            Kniha nejstarsi = seznamKnih.get(0);
+            for (Kniha k : seznamKnih) {
+                if (k.getRok() < nejstarsi.getRok()) {
+                    nejstarsi = k;
+                }
             }
+            return nejstarsi;
         }
-        return nejstarsi;
     }
 
     public Kniha knihaPodleIndexu(int index) {
-        return vypisKnihy().get(index);
+        List<Kniha> seznam = vypisKnihy();
+        if (index < seznam.size() && index >= 0) {
+        return seznam.get(index);} else  {
+            return null;
+        }
     }
 
     public List<Kniha> seznamKnihPodleAutora(String autor) {

@@ -1,5 +1,8 @@
 package com.example.demo;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -31,8 +34,13 @@ public class KnihyController {
     }
 
     @GetMapping("/nejstarsi")
-    public Kniha nejstarsi(){
-        return knihyService.nejstarsiKniha();
+    public ResponseEntity<Kniha> nejstarsi() {
+        Kniha kniha = knihyService.nejstarsiKniha();
+        if (kniha != null) {
+            return ResponseEntity.ok(kniha);
+        } else {
+            return ResponseEntity.notFound().build();
+        }
     }
 
     public record Prehled(String nazev, int pocet, List<Kniha> knihy){}
@@ -47,8 +55,13 @@ public class KnihyController {
 
     //vrací knihy podle indexu v listu s knihami
     @GetMapping("/knihy/{index}")
-    public Kniha vratKnihuPodleIndexu(@PathVariable int index){
-        return knihyService.knihaPodleIndexu(index);
+    public ResponseEntity<Kniha> vratKnihuPodleIndexu(@PathVariable int index){
+        Kniha kniha = knihyService.knihaPodleIndexu(index);
+        if (kniha != null){
+        return ResponseEntity.ok(kniha);} else {
+            return ResponseEntity.notFound().build();
+
+        }
     }
 
 
@@ -60,8 +73,9 @@ public class KnihyController {
 
 
     @PostMapping("/knihy")
-    public Kniha pridejKnihu(@RequestBody NovaKniha novaKniha){
-        return knihyService.pridejKnihu(novaKniha);
+    public ResponseEntity<Kniha> pridejKnihu(@RequestBody NovaKniha novaKniha){
+        Kniha kniha = knihyService.pridejKnihu(novaKniha);
+        return ResponseEntity.status(HttpStatus.CREATED).body(kniha);
     }
 
 

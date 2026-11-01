@@ -1,8 +1,9 @@
 package com.example.demo;
 
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Min;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -34,8 +35,8 @@ public class KnihyController {
     }
 
     @GetMapping("/nejstarsi")
-    public ResponseEntity<Kniha> nejstarsi() {
-        Kniha kniha = knihyService.nejstarsiKniha();
+    public ResponseEntity<KnihaDto> nejstarsi() {
+        KnihaDto kniha = knihyService.nejstarsiKniha();
         if (kniha != null) {
             return ResponseEntity.ok(kniha);
         } else {
@@ -43,20 +44,20 @@ public class KnihyController {
         }
     }
 
-    public record Prehled(String nazev, int pocet, List<Kniha> knihy){}
+    public record Prehled(String nazev, int pocet, List<KnihaDto> knihy){}
     @GetMapping("/prehled")
     public Prehled prehledKnih() {
         String nazev = knihovnaUvitaniService.getUvitani();
         int pocet = knihyService.pocetKnih();
-        List<Kniha> listKnih = knihyService.vypisKnihy();
+        List<KnihaDto> listKnih = knihyService.vypisKnihyDto();
         return new Prehled(nazev, pocet, listKnih);
     }
 
 
     //vrací knihy podle indexu v listu s knihami
     @GetMapping("/knihy/{index}")
-    public ResponseEntity<Kniha> vratKnihuPodleIndexu(@PathVariable int index){
-        Kniha kniha = knihyService.knihaPodleIndexu(index);
+    public ResponseEntity<KnihaDto> vratKnihuPodleIndexu(@PathVariable @Min(0) int index){
+        KnihaDto kniha = knihyService.knihaPodleIndexu(index);
         if (kniha != null){
         return ResponseEntity.ok(kniha);} else {
             return ResponseEntity.notFound().build();
@@ -67,14 +68,15 @@ public class KnihyController {
 
     //vrací knihy podle autora v parametru
     @GetMapping("/knihy")
-    public List<Kniha> filtrKnihPodleAutora(@RequestParam(required = false) String autor){
+    public List<KnihaDto> filtrKnihPodleAutora(@RequestParam(required = false) String autor){
         return knihyService.seznamKnihPodleAutora(autor);
     }
 
 
     @PostMapping("/knihy")
-    public ResponseEntity<Kniha> pridejKnihu(@RequestBody NovaKniha novaKniha){
-        Kniha kniha = knihyService.pridejKnihu(novaKniha);
+    public ResponseEntity<KnihaDto> pridejKnihu(@Valid @RequestBody NovaKniha novaKniha){
+        System.out.println("volám pridejKnihu");
+        KnihaDto kniha = knihyService.pridejKnihu(novaKniha);
         return ResponseEntity.status(HttpStatus.CREATED).body(kniha);
     }
 

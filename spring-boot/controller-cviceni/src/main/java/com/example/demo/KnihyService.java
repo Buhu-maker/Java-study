@@ -19,12 +19,17 @@ public class KnihyService {
         return knihyRozhraniRepository.vratKnihy();
     }
 
+    public List<KnihaDto> vypisKnihyDto(){
+        List<Kniha> knihy = vypisKnihy();
+        return knihy.stream().map(k -> naDto(k)).toList();
+    }
+
 
     public int pocetKnih() {
         return vypisKnihy().size();
     }
 
-    public Kniha nejstarsiKniha() {
+    public KnihaDto nejstarsiKniha() {
         List<Kniha> seznamKnih = this.vypisKnihy();
         if (seznamKnih.isEmpty()) {
             return null;
@@ -35,32 +40,36 @@ public class KnihyService {
                     nejstarsi = k;
                 }
             }
-            return nejstarsi;
+            return naDto(nejstarsi);
         }
     }
 
-    public Kniha knihaPodleIndexu(int index) {
+    public KnihaDto knihaPodleIndexu(int index) {
         List<Kniha> seznam = vypisKnihy();
         if (index < seznam.size() && index >= 0) {
-        return seznam.get(index);} else  {
+        return naDto(seznam.get(index));} else  {
             return null;
         }
     }
 
-    public List<Kniha> seznamKnihPodleAutora(String autor) {
-        List<Kniha> knihyKFiltrovani = vypisKnihy();
+    public List<KnihaDto> seznamKnihPodleAutora(String autor) {
         if (autor == null) {
-            return knihyKFiltrovani;
+            return vypisKnihyDto();
         } else {
-            return knihyKFiltrovani.stream().filter(k -> k.getAutor().equalsIgnoreCase(autor)).toList();
+            List<Kniha> knihyKFiltrovani = vypisKnihy();
+            return knihyKFiltrovani.stream().filter(k -> k.getAutor().equalsIgnoreCase(autor)).map(k -> naDto(k)).toList();
         }
     }
 
 
-    public Kniha pridejKnihu(NovaKniha novaKniha){
-        Kniha kniha = new Kniha(novaKniha.nazev(), novaKniha.autor(), novaKniha.rok());
+    public KnihaDto pridejKnihu(NovaKniha novaKniha){
+        Kniha kniha = new Kniha(novaKniha.nazev(), novaKniha.autor(), novaKniha.rok(), "neuvedeno");
         knihyRozhraniRepository.pridejKnihu(kniha);
-        return kniha;
+        return naDto(kniha);
+    }
+
+    private KnihaDto naDto(Kniha kniha){
+        return new KnihaDto(kniha.getNazev(), kniha.getAutor(), kniha.getRok());
     }
 
 

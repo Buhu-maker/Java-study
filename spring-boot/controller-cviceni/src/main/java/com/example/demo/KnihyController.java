@@ -77,6 +77,7 @@ public class KnihyController {
     public ResponseEntity<KnihaDto> pridejKnihu(@Valid @RequestBody NovaKniha novaKniha){
         System.out.println("volám pridejKnihu");
         KnihaDto kniha = knihyService.pridejKnihu(novaKniha);
+        System.out.println("kniha přídána");
         return ResponseEntity.status(HttpStatus.CREATED).body(kniha);
     }
 

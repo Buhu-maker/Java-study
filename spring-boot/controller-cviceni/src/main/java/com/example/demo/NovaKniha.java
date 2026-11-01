@@ -14,4 +14,4 @@ public record NovaKniha(
         @Max(value = 2100, message = "max rok je 2100")
         @NotNull(message = "rok musí být vyplněný")
         Integer rok
-) {}
+){}

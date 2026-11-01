@@ -62,12 +62,16 @@ public class KnihyService {
     }
 
 
-    public KnihaDto pridejKnihu(NovaKniha novaKniha){
-        Kniha kniha = new Kniha(novaKniha.nazev(), novaKniha.autor(), novaKniha.rok(), "neuvedeno");
-        knihyRozhraniRepository.pridejKnihu(kniha);
-        return naDto(kniha);
+    public KnihaDto pridejKnihu(NovaKniha novaKniha) {
+        List<Kniha> existujiciKnihy = vypisKnihy();
+        boolean existuje = existujiciKnihy.stream().anyMatch(k -> k.getNazev().equalsIgnoreCase(novaKniha.nazev()));
+        if (existuje) {
+            throw new DuplicitniKnihaException("Kniha "+ novaKniha.nazev() + " už existuje v seznamu");
+        }
+            Kniha kniha = new Kniha(novaKniha.nazev(), novaKniha.autor(), novaKniha.rok(), "neuvedeno");
+            knihyRozhraniRepository.pridejKnihu(kniha);
+            return naDto(kniha);
     }
-
     private KnihaDto naDto(Kniha kniha){
         return new KnihaDto(kniha.getNazev(), kniha.getAutor(), kniha.getRok());
     }

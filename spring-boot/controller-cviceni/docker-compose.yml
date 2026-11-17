@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: knihovna
+      POSTGRES_USER: ucenec
+      POSTGRES_PASSWORD: heslo123
+    ports:
+      - "5432:5432"
+    volumes:
+      - knihovna-data:/var/lib/postgresql/data
+
+volumes:
+  knihovna-data:

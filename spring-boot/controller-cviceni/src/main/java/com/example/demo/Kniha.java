@@ -1,10 +1,18 @@
 package com.example.demo;
 
 
+import jakarta.persistence.*;
 
+@Entity
 public class Kniha {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
     private String nazev;
+    @Column(nullable = false)
     private String autor;
     private int rok;
     private String isbn;
@@ -14,6 +22,11 @@ public class Kniha {
         this.autor = autor;
         this.rok = rok;
         this.isbn = isbn;
+    }
+    protected Kniha() {}
+
+    public Long getId() {
+        return id;
     }
 
     public String getIsbn() {

@@ -1,7 +1,7 @@
 package com.example.demo;
 
 import org.springframework.stereotype.Service;
-
+import java.util.Optional;
 
 import java.util.List;
 
@@ -25,32 +25,19 @@ public class KnihyService {
     }
 
 
-    public int pocetKnih() {
-        return vypisKnihy().size();
+    public long pocetKnih() {
+        return knihyRozhraniRepository.count();
     }
 
-    public KnihaDto nejstarsiKniha() {
-        List<Kniha> seznamKnih = this.vypisKnihy();
-        if (seznamKnih.isEmpty()) {
-            return null;
-        } else {
-            Kniha nejstarsi = seznamKnih.get(0);
-            for (Kniha k : seznamKnih) {
-                if (k.getRok() < nejstarsi.getRok()) {
-                    nejstarsi = k;
-                }
-            }
-            return naDto(nejstarsi);
-        }
-    }
+    public Optional<KnihaDto> nejstarsiKniha() {
+        Optional<Kniha> vybranaNejstarsi = knihyRozhraniRepository.findFirstByOrderByRokAsc();
+                return vybranaNejstarsi.map(k -> naDto(k));
 
-    public KnihaDto knihaPodleIndexu(int index) {
-        List<Kniha> seznam = vypisKnihy();
-        if (index < seznam.size() && index >= 0) {
-            return naDto(seznam.get(index));
-        } else {
-            return null;
-        }
+    }
+    public Optional<KnihaDto> knihaPodleID(long id) {
+        Optional<Kniha> indexovanaKniha = knihyRozhraniRepository.findById(id);
+            return indexovanaKniha.map(k -> naDto(k));
+
     }
 
     public List<KnihaDto> seznamKnihPodleAutora(String autor) {

@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/knihovna")
@@ -27,28 +28,23 @@ public class KnihyController {
         this.knihyService = knihyService;
     }
 
-    public record Pocet(int pocet){}
+    public record Pocet(long pocet){}
     @GetMapping("/pocet")
     public Pocet pocetKnihy(){
-        int pocet = knihyService.pocetKnih();
+        long pocet = knihyService.pocetKnih();
         return new Pocet(pocet);
     }
 
     @GetMapping("/nejstarsi")
     public ResponseEntity<KnihaDto> nejstarsi() {
-        KnihaDto kniha = knihyService.nejstarsiKniha();
-        if (kniha != null) {
-            return ResponseEntity.ok(kniha);
-        } else {
-            return ResponseEntity.notFound().build();
-        }
+        return knihyService.nejstarsiKniha().map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
 
-    public record Prehled(String nazev, int pocet, List<KnihaDto> knihy){}
+    public record Prehled(String nazev, long pocet, List<KnihaDto> knihy){}
     @GetMapping("/prehled")
     public Prehled prehledKnih() {
         String nazev = knihovnaUvitaniService.getUvitani();
-        int pocet = knihyService.pocetKnih();
+        long pocet = knihyService.pocetKnih();
         List<KnihaDto> listKnih = knihyService.vypisKnihyDto();
         return new Prehled(nazev, pocet, listKnih);
     }
@@ -56,13 +52,8 @@ public class KnihyController {
 
     //vrací knihy podle indexu v listu s knihami
     @GetMapping("/knihy/{index}")
-    public ResponseEntity<KnihaDto> vratKnihuPodleIndexu(@PathVariable @Min(0) int index){
-        KnihaDto kniha = knihyService.knihaPodleIndexu(index);
-        if (kniha != null){
-        return ResponseEntity.ok(kniha);} else {
-            return ResponseEntity.notFound().build();
-
-        }
+    public ResponseEntity<KnihaDto> vratKnihuPodleIndexu(@PathVariable @Min(0) long index){
+        return  knihyService.knihaPodleID(index).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
 
 

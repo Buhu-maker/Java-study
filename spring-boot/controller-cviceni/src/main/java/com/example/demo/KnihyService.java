@@ -1,6 +1,8 @@
 package com.example.demo;
 
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
 import java.util.Optional;
 
 import java.util.List;
@@ -9,10 +11,12 @@ import java.util.List;
 public class KnihyService {
 
     private final KnihyRozhraniRepository knihyRozhraniRepository;
+    private final AutorRepository autorRepository;
 
 
-    public KnihyService(KnihyRozhraniRepository knihyRozhraniRepository) {
+    public KnihyService(KnihyRozhraniRepository knihyRozhraniRepository, AutorRepository autorRepository) {
         this.knihyRozhraniRepository = knihyRozhraniRepository;
+        this.autorRepository = autorRepository;
     }
 
     public List<Kniha> vypisKnihy() {
@@ -49,20 +53,35 @@ public class KnihyService {
         }
     }
 
-
-
-    public KnihaDto pridejKnihu(NovaKniha novaKniha) {
-
-        if (knihyRozhraniRepository.existsByNazevIgnoreCase(novaKniha.nazev())) {
-            throw new DuplicitniKnihaException("Kniha " + novaKniha.nazev() + " už existuje v seznamu");
-        }
-        Kniha kniha = new Kniha(novaKniha.nazev(), novaKniha.autor(), novaKniha.rok(), "neuvedeno");
-        Kniha nova = knihyRozhraniRepository.save(kniha);
-        return naDto(nova);
+    private Autor najdiNeboVytvor(String jmeno) {
+        return autorRepository.findByJmenoIgnoreCase(jmeno)
+                .orElseGet(() -> autorRepository.save(new Autor(jmeno)));
     }
 
+    public KnihaDto pridejKnihu(NovaKniha novaKniha) {
+            if (knihyRozhraniRepository.existsByNazevIgnoreCase(novaKniha.nazev())) {
+                throw new DuplicitniKnihaException("Kniha " + novaKniha.nazev() + " už existuje v seznamu");
+            }
+            Kniha kniha = new Kniha(novaKniha.nazev(), najdiNeboVytvor(novaKniha.autor()), novaKniha.rok(), "neuvedeno");
+            Kniha nova = knihyRozhraniRepository.save(kniha);
+            return naDto(nova);
+        }
+
+
     private KnihaDto naDto(Kniha kniha) {
-        return new KnihaDto(kniha.getNazev(), kniha.getAutor(), kniha.getRok());
+        return new KnihaDto(kniha.getNazev(), kniha.getAutor().getJmeno(), kniha.getRok());
+    }
+
+
+    public VysledekImportu pridejKnihy(List<NovaKniha> pridaneKnihyNoveList) {
+        List<KnihaDto> pridaneKnihyDto = new ArrayList<>();
+        List<String> preskoceneKnihy = new ArrayList<>();
+        for (NovaKniha novaKniha : pridaneKnihyNoveList) {
+            try{pridaneKnihyDto.add(pridejKnihu(novaKniha));} catch (DuplicitniKnihaException e) {
+                preskoceneKnihy.add(novaKniha.nazev());
+            }
+        }
+      return new VysledekImportu(pridaneKnihyDto, preskoceneKnihy);
     }
 
 

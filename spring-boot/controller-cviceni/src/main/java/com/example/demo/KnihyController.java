@@ -7,7 +7,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/knihovna")
@@ -51,9 +50,9 @@ public class KnihyController {
 
 
     //vrací knihy podle indexu v listu s knihami
-    @GetMapping("/knihy/{index}")
-    public ResponseEntity<KnihaDto> vratKnihuPodleIndexu(@PathVariable @Min(0) long index){
-        return  knihyService.knihaPodleID(index).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
+    @GetMapping("/knihy/{id}")
+    public ResponseEntity<KnihaDto> vratKnihuPodleIndexu(@PathVariable @Min(0) long id){
+        return  knihyService.knihaPodleID(id).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
 
 
@@ -66,10 +65,15 @@ public class KnihyController {
 
     @PostMapping("/knihy")
     public ResponseEntity<KnihaDto> pridejKnihu(@Valid @RequestBody NovaKniha novaKniha){
-        System.out.println("volám pridejKnihu");
         KnihaDto kniha = knihyService.pridejKnihu(novaKniha);
-        System.out.println("kniha přídána");
         return ResponseEntity.status(HttpStatus.CREATED).body(kniha);
+    }
+
+
+    @PostMapping("/knihy-hromadne")
+    public ResponseEntity<VysledekImportu> pridejKnihy(@RequestBody List<NovaKniha> knihy){
+        VysledekImportu vysledek = knihyService.pridejKnihy(knihy);
+        return ResponseEntity.status(HttpStatus.CREATED).body(vysledek);
     }
 
 

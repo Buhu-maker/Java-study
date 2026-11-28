@@ -12,12 +12,15 @@ public class Kniha {
 
     @Column(nullable = false)
     private String nazev;
-    @Column(nullable = false)
-    private String autor;
+
+    @ManyToOne
+    @JoinColumn(name = "autor_id", nullable = false)
+    private Autor autor;
+
     private int rok;
     private String isbn;
 
-    public Kniha(String nazev, String autor, int rok, String isbn) {
+    public Kniha(String nazev, Autor autor, int rok, String isbn) {
         this.nazev = nazev;
         this.autor = autor;
         this.rok = rok;
@@ -37,7 +40,7 @@ public class Kniha {
         return nazev;
     }
 
-    public String getAutor() {
+    public Autor getAutor() {
         return autor;
     }
 

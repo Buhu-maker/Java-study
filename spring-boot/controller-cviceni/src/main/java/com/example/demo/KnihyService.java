@@ -1,6 +1,7 @@
 package com.example.demo;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.Optional;
@@ -58,6 +59,7 @@ public class KnihyService {
                 .orElseGet(() -> autorRepository.save(new Autor(jmeno)));
     }
 
+    @Transactional
     public KnihaDto pridejKnihu(NovaKniha novaKniha) {
             if (knihyRozhraniRepository.existsByNazevIgnoreCase(novaKniha.nazev())) {
                 throw new DuplicitniKnihaException("Kniha " + novaKniha.nazev() + " už existuje v seznamu");
@@ -73,16 +75,7 @@ public class KnihyService {
     }
 
 
-    public VysledekImportu pridejKnihy(List<NovaKniha> pridaneKnihyNoveList) {
-        List<KnihaDto> pridaneKnihyDto = new ArrayList<>();
-        List<String> preskoceneKnihy = new ArrayList<>();
-        for (NovaKniha novaKniha : pridaneKnihyNoveList) {
-            try{pridaneKnihyDto.add(pridejKnihu(novaKniha));} catch (DuplicitniKnihaException e) {
-                preskoceneKnihy.add(novaKniha.nazev());
-            }
-        }
-      return new VysledekImportu(pridaneKnihyDto, preskoceneKnihy);
-    }
+
 
 
 }

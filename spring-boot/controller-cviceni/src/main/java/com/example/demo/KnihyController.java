@@ -15,6 +15,8 @@ public class KnihyController {
 
     private final KnihovnaUvitaniService knihovnaUvitaniService;
     private final KnihyService knihyService;
+    private final AutorRepository autorRepository;
+    private final KnihyImportService knihyImportService;
 
     @GetMapping("/nazev")
     public String uvod(){
@@ -22,9 +24,11 @@ public class KnihyController {
     }
 
 
-    public KnihyController(KnihovnaUvitaniService knihovnaUvitaniService, KnihyService knihyService) {
+    public KnihyController(KnihovnaUvitaniService knihovnaUvitaniService, KnihyService knihyService, AutorRepository autorRepository, KnihyImportService knihyImportService) {
         this.knihovnaUvitaniService = knihovnaUvitaniService;
         this.knihyService = knihyService;
+        this.autorRepository = autorRepository;
+        this.knihyImportService = knihyImportService;
     }
 
     public record Pocet(long pocet){}
@@ -72,10 +76,30 @@ public class KnihyController {
 
     @PostMapping("/knihy-hromadne")
     public ResponseEntity<VysledekImportu> pridejKnihy(@RequestBody List<NovaKniha> knihy){
-        VysledekImportu vysledek = knihyService.pridejKnihy(knihy);
+        VysledekImportu vysledek = knihyImportService.pridejKnihy(knihy);
         return ResponseEntity.status(HttpStatus.CREATED).body(vysledek);
     }
 
 
+    //testing endpoint - ke smazání
+    @GetMapping("/test-lazy/{id}")
+    public String testLazy(@PathVariable Long id) {
+        Autor autor = autorRepository.findById(id).orElseThrow();
+        System.out.println(">>> autor načten: " + autor.getJmeno());
+        int pocet = autor.getKnihy().size();
+        System.out.println(">>> knihy načteny: " + pocet);
+        return autor.getJmeno() + " má " + pocet + " knih";
+    }
+
+    //testing endpoint - ke smazání
+    @GetMapping("/test-n-plus-1")
+    public String testNPlus1() {
+        List<Autor> autori = autorRepository.findAllSKnihami();
+        System.out.println(">>> autoři načteni: " + autori.size());
+        for (Autor a : autori) {
+            System.out.println(a.getJmeno() + ": " + a.getKnihy().size());
+        }
+        return "hotovo";
+    }
 
 }

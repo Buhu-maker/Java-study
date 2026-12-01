@@ -25,6 +25,10 @@ public class Autor {
     }
     public Long getId() {return id;}
 
+    public List<Kniha> getKnihy() {
+        return knihy;
+    }
+
     @OneToMany(mappedBy = "autor")
     private List<Kniha> knihy = new ArrayList<>();
 }

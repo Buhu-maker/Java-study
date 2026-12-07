@@ -1,0 +1,1 @@
+ALTER TABLE kniha ADD CONSTRAINT jmeno_omezeni UNIQUE (nazev);

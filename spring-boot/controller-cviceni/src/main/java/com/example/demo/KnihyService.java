@@ -1,9 +1,13 @@
 package com.example.demo;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
+
 import java.util.Optional;
 
 import java.util.List;
@@ -72,6 +76,12 @@ public class KnihyService {
 
     private KnihaDto naDto(Kniha kniha) {
         return new KnihaDto(kniha.getNazev(), kniha.getAutor().getJmeno(), kniha.getRok());
+    }
+
+    public Page<KnihaDto> najdiStranku(int page, int size){
+        Pageable zadani = PageRequest.of(page, size, Sort.by("rok").descending().and(Sort.by("id")));
+        Page<Kniha> strana = knihyRozhraniRepository.findAll(zadani);
+        return strana.map(k -> naDto(k));
     }
 
 

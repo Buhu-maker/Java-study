@@ -1,7 +1,10 @@
 package com.example.demo;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import org.springframework.data.domain.Page;
+import org.springframework.data.web.PagedModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -81,25 +84,13 @@ public class KnihyController {
     }
 
 
-    //testing endpoint - ke smazání
-    @GetMapping("/test-lazy/{id}")
-    public String testLazy(@PathVariable Long id) {
-        Autor autor = autorRepository.findById(id).orElseThrow();
-        System.out.println(">>> autor načten: " + autor.getJmeno());
-        int pocet = autor.getKnihy().size();
-        System.out.println(">>> knihy načteny: " + pocet);
-        return autor.getJmeno() + " má " + pocet + " knih";
+    @GetMapping("knihy-stranky")
+    public PagedModel<KnihaDto> stranky(@RequestParam(defaultValue = "0") @Min(0) int page,
+                                         @RequestParam(defaultValue = "10") @Min(1) @Max(20) int size){
+        return new PagedModel<>(knihyService.najdiStranku(page, size));
+
+
     }
 
-    //testing endpoint - ke smazání
-    @GetMapping("/test-n-plus-1")
-    public String testNPlus1() {
-        List<Autor> autori = autorRepository.findAllSKnihami();
-        System.out.println(">>> autoři načteni: " + autori.size());
-        for (Autor a : autori) {
-            System.out.println(a.getJmeno() + ": " + a.getKnihy().size());
-        }
-        return "hotovo";
-    }
 
 }
